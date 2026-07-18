@@ -2,6 +2,7 @@
   "name": "vue3-ts-template",
   "private": true,
   "version": "0.0.0",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",

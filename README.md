@@ -57,3 +57,7 @@ feat(template): 添加项目规范
 
 允许的 type 为 `feat`、`fix`、`docs`、`style`、`refactor`、`perf`、`test`、`build`、`ci`、`chore` 和
 `revert`；scope 可选，存在时使用 `kebab-case`。
+
+## 开源协议
+
+本项目基于 [MIT License](LICENSE) 开源。
