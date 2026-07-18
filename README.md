@@ -1,7 +1,7 @@
 # Vue 3 + TypeScript 项目模板
 
-这是一个基于 Vite、Vue 3、TypeScript 和 Tailwind CSS v4 的项目模板，提供统一的代码规范、测试框架和 Git
-提交校验。
+这是一个基于 Vite、Vue 3、TypeScript、Vue Router、Pinia 和 Tailwind CSS v4 的项目模板，提供统一的代码规范、
+应用结构、测试框架和 Git 提交校验。
 
 ## 工程约定
 
@@ -12,6 +12,8 @@
 - Vue 组件文件使用 `PascalCase.vue`。
 - JSX 和 TSX 文件使用 `kebab-case`。
 - 单元测试放在 `tests/unit/`，端到端测试放在 `tests/e2e/`。
+- 页面组件放在 `src/views/`，路由集中定义在 `src/router/app-router.ts`。
+- 跨组件应用状态使用 Pinia，并将 Store 放在 `src/stores/`；组件私有状态仍保留在组件内。
 - Git 提交遵循 Conventional Commits。
 
 `README.md`、`AGENTS.md`、点目录以及生态工具要求的固定文件名不参与普通文件命名校验。

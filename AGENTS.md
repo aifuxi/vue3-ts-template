@@ -3,7 +3,7 @@
 ## 通用
 
 - 默认使用简体中文；代码、命令、文件名和 API 名称保留原文。
-- Web 使用 TypeScript、Vue 3、Tailwind CSS v4 和 ESLint，禁止使用 Prettier。
+- Web 使用 TypeScript、Vue 3、Vue Router、Pinia、Tailwind CSS v4 和 ESLint，禁止使用 Prettier。
 - ESLint 是唯一的代码格式化和代码规范校验工具。
 
 ## 样式
@@ -18,6 +18,12 @@
 - Vue 组件文件使用 `PascalCase.vue`。
 - JSX 和 TSX 文件使用 `kebab-case`。
 - `README.md`、`AGENTS.md`、点目录和生态工具固定名称不受普通文件规则约束。
+
+## 应用结构
+
+- 页面组件放在 `src/views/`，路由集中定义在 `src/router/app-router.ts`。
+- 除首屏页面外，路由页面默认使用动态导入以进行代码分割。
+- 跨组件应用状态使用 Pinia，Store 放在 `src/stores/`；组件私有状态保留在组件内。
 
 ## 测试
 

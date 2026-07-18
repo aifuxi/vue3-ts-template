@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useCounterStore } from '../stores/counter-store'
 
-const count = ref(0)
+const counterStore = useCounterStore()
+const { count, doubleCount } = storeToRefs(counterStore)
 </script>
 
 <template>
-  <main class="grid place-items-center bg-canvas px-6 py-16 font-sans text-ink min-block-screen">
+  <main class="grid place-items-center px-6 py-16">
     <section
       class="
         rounded-3xl border border-border bg-surface p-8 shadow-card inline-full max-inline-xl
@@ -24,7 +26,7 @@ const count = ref(0)
             Vue 3 starter
           </p>
           <p class="text-sm text-muted">
-            Vite · TypeScript · Tailwind CSS
+            Vite · TypeScript · Tailwind CSS · Router · Pinia
           </p>
         </div>
       </div>
@@ -43,6 +45,8 @@ const count = ref(0)
 
       <div class="mbs-8 flex flex-wrap gap-2" aria-label="Included tools">
         <span class="rounded-full border border-border bg-canvas px-3 py-1 text-sm text-muted">Vue 3</span>
+        <span class="rounded-full border border-border bg-canvas px-3 py-1 text-sm text-muted">Vue Router</span>
+        <span class="rounded-full border border-border bg-canvas px-3 py-1 text-sm text-muted">Pinia</span>
         <span class="rounded-full border border-border bg-canvas px-3 py-1 text-sm text-muted">Tailwind CSS v4</span>
         <span class="rounded-full border border-border bg-canvas px-3 py-1 text-sm text-muted">Vitest</span>
         <span class="rounded-full border border-border bg-canvas px-3 py-1 text-sm text-muted">Playwright</span>
@@ -56,10 +60,13 @@ const count = ref(0)
           hover:opacity-90
           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
         "
-        @click="count++"
+        @click="counterStore.increment"
       >
         Count is {{ count }}
       </button>
+      <p class="mbs-3 text-sm text-muted">
+        Double count is {{ doubleCount }}
+      </p>
     </section>
   </main>
 </template>
