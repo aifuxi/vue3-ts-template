@@ -1,11 +1,11 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import HelloWorld from '../../src/components/HelloWorld.vue'
+import StarterCard from '../../src/components/StarterCard.vue'
 
-describe('HelloWorld', () => {
+describe('StarterCard', () => {
   it('increments the counter after a click', async () => {
-    const wrapper = mount(HelloWorld)
-    const counter = wrapper.get('button.counter')
+    const wrapper = mount(StarterCard)
+    const counter = wrapper.get('button')
 
     expect(counter.text()).toBe('Count is 0')
 

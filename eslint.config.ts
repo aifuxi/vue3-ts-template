@@ -4,11 +4,13 @@ import json from '@eslint/json'
 import markdown from '@eslint/markdown'
 import stylistic from '@stylistic/eslint-plugin'
 import { defineConfig } from 'eslint/config'
+import betterTailwindcss from 'eslint-plugin-better-tailwindcss'
 import checkFile from 'eslint-plugin-check-file'
 import pluginVue from 'eslint-plugin-vue'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
 import vueParser from 'vue-eslint-parser'
+import { tailwind4 } from 'tailwind-csstree'
 
 const sourceFiles = ['**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx,vue}']
 const namedFiles = [
@@ -116,6 +118,28 @@ export default defineConfig([
     },
   },
   {
+    files: sourceFiles,
+    extends: [betterTailwindcss.configs['recommended-error']],
+    settings: {
+      'better-tailwindcss': {
+        entryPoint: 'src/style.css',
+      },
+    },
+    rules: {
+      'better-tailwindcss/enforce-consistent-important-position': 'error',
+      'better-tailwindcss/enforce-consistent-line-wrapping': [
+        'error',
+        {
+          printWidth: 120,
+        },
+      ],
+      'better-tailwindcss/enforce-consistent-variable-syntax': 'error',
+      'better-tailwindcss/enforce-consistent-variant-order': 'error',
+      'better-tailwindcss/enforce-logical-properties': 'error',
+      'better-tailwindcss/enforce-shorthand-classes': 'error',
+    },
+  },
+  {
     ...stylistic.configs.customize({
       commaDangle: 'always-multiline',
       indent: 2,
@@ -129,6 +153,9 @@ export default defineConfig([
   {
     files: ['**/*.css'],
     language: 'css/css',
+    languageOptions: {
+      customSyntax: tailwind4,
+    },
     plugins: { css },
     rules: {
       ...css.configs.recommended.rules,

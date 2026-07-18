@@ -3,8 +3,14 @@
 ## 通用
 
 - 默认使用简体中文；代码、命令、文件名和 API 名称保留原文。
-- Web 使用 TypeScript、Vue 3 和 ESLint，禁止使用 Prettier。
+- Web 使用 TypeScript、Vue 3、Tailwind CSS v4 和 ESLint，禁止使用 Prettier。
 - ESLint 是唯一的代码格式化和代码规范校验工具。
+
+## 样式
+
+- Tailwind CSS 使用 CSS-first 配置，入口为 `src/style.css`，禁止创建 `tailwind.config.*`。
+- 主题通过 `@theme inline` 和语义 Token 维护，组件优先使用 Tailwind utility。
+- Tailwind 类名必须通过 ESLint 的排序、换行、canonical、重复、冲突和未知类校验。
 
 ## 命名
 

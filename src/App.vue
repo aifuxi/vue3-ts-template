@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import StarterCard from './components/StarterCard.vue'
 </script>
 
 <template>
-  <HelloWorld />
+  <StarterCard />
 </template>
